@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RF Carpentry — Bespoke Joinery, Lancashire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1c2b1e;
+      --forest-mid: #2d4a30;
+      --forest-light: #3d6641;
+      --bark: #5c3d1e;
+      --amber: #c4832a;
+      --warm-cream: #f0e8d8;
+      --parchment: #e8ddc8;
+      --ivory: #faf6ef;
+      --antler: #d4c4a0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--forest);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(28, 43, 30, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196, 131, 42, 0.2);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+      
+      opacity: 0.9;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--warm-cream);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--antler);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--forest);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 110%, rgba(45, 74, 48, 0.8) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(92, 61, 30, 0.3) 0%, transparent 60%),
+        linear-gradient(160deg, #0e1a0f 0%, #1c2b1e 40%, #243328 100%);
+    }
+
+    /* Forest image background */
+    .hero-forest {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 65%;
+      pointer-events: none;
+      opacity: 0.25;
+      object-fit: cover;
+      object-position: center bottom;
+      width: 100%;
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 60%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      animation: heroFadeIn 1.4s ease forwards;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-logo-container {
+      position: relative;
+      margin-bottom: 3rem;
+      animation: logoFloat 6s ease-in-out infinite;
+    }
+
+    .hero-logo {
+      width: 280px;
+      height: 280px;
+      object-fit: contain;
+      opacity: 0.95;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)) drop-shadow(0 0 60px rgba(196, 131, 42, 0.15));
+      transition: transform 0.4s ease;
+    }
+
+    .hero-logo:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--warm-cream);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--antler);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--antler);
+      letter-spacing: 0.08em;
+      margin-top: 0.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--amber);
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      border: 1px solid var(--amber);
+      color: var(--warm-cream);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+      z-index: -1;
+    }
+
+    .hero-cta:hover { color: var(--forest); }
+    .hero-cta:hover::before { transform: scaleX(1); }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--antler);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+    }
+
+    /* ─── SECTION STYLES ─── */
+    section { padding: 6rem 0; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--forest);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--bark);
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(45,74,48,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about .section-label { color: var(--amber); }
+    .about .section-title { color: var(--warm-cream); }
+    .about .section-title em { color: var(--antler); }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--antler);
+      font-weight: 300;
+      margin-top: 1.5rem;
+    }
+
+    .about-text strong {
+      color: var(--warm-cream);
+      font-weight: 400;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat {
+      border-left: 2px solid var(--amber);
+      padding-left: 1.2rem;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--warm-cream);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--antler);
+      margin-top: 0.3rem;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -20px; right: -20px;
+      width: calc(100% - 30px); height: calc(100% - 30px);
+      border: 1px solid rgba(196, 131, 42, 0.3);
+      z-index: 0;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── ANTLER DIVIDER ─── */
+    .antler-divider {
+      text-align: center;
+      padding: 2rem 0 0;
+      opacity: 0.25;
+    }
+
+    /* ─── PORTFOLIO ─── */
+    .portfolio { background: var(--ivory); }
+
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .portfolio-header .section-title { margin-top: 0.5rem; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s;
+      box-shadow: 0 4px 20px rgba(28,43,30,0.08);
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(28,43,30,0.16);
+    }
+
+    .project-card.wide {
+      grid-column: span 2;
+    }
+
+    .card-image-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+    }
+
+    .project-card.wide .card-image-wrap img {
+      height: 320px;
+    }
+
+    .project-card:hover .card-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--forest);
+      color: var(--amber);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      border-top: 2px solid var(--parchment);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #5a5a4a;
+      font-weight: 300;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--parchment);
+    }
+
+    .card-material {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .card-arrow {
+      width: 28px; height: 28px;
+      border: 1px solid var(--forest-light);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .project-card:hover .card-arrow {
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+
+    .project-card:hover .card-arrow svg { stroke: var(--amber); }
+
+    /* Before/After toggle for bench */
+    .before-after {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .before-after .after-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .before-after .before-img {
+      transition: opacity 0.5s;
+    }
+
+    .project-card:hover .before-after .after-img { opacity: 1; }
+    .project-card:hover .before-after .before-img { opacity: 0; }
+
+    .ba-label {
+      position: absolute;
+      bottom: 0.8rem; left: 0.8rem;
+      background: rgba(28,43,30,0.85);
+      color: var(--antler);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      z-index: 2;
+      transition: opacity 0.3s;
+    }
+
+    .ba-label-after {
+      position: absolute;
+      bottom: 0.8rem; left: 0.8rem;
+      background: rgba(196,131,42,0.9);
+      color: white;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .project-card:hover .ba-label { opacity: 0; }
+    .project-card:hover .ba-label-after { opacity: 1; }
+
+    /* ─── VALUES STRIP ─── */
+    .values {
+      background: var(--forest-mid);
+      padding: 4rem 0;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .value-item {
+      text-align: center;
+      padding: 2rem 1rem;
+      border: 1px solid rgba(196, 131, 42, 0.15);
+      transition: border-color 0.3s;
+    }
+
+    .value-item:hover { border-color: rgba(196, 131, 42, 0.5); }
+
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .value-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--warm-cream);
+      margin-bottom: 0.6rem;
+    }
+
+    .value-desc {
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--antler);
+      font-weight: 300;
+    }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::after {
+      content: '';
+      position: absolute;
+      bottom: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(61,102,65,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact .section-label { color: var(--amber); }
+    .contact .section-title { color: var(--warm-cream); }
+    .contact .section-title em { color: var(--antler); }
+
+    .contact-intro {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--antler);
+      font-weight: 300;
+      margin-top: 1.5rem;
+    }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      border: 1px solid rgba(196, 131, 42, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-info strong {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-info a, .contact-info span {
+      font-size: 1rem;
+      color: var(--warm-cream);
+      text-decoration: none;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover { color: var(--amber); }
+
+    .contact-form {
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(196, 131, 42, 0.25);
+      color: var(--warm-cream);
+      padding: 0.85rem 1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--amber);
+    }
+
+    .form-group textarea { height: 120px; resize: none; }
+
+    .form-group select option { background: var(--forest); }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-submit:hover {
+      background: var(--amber);
+      color: var(--forest);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0e1a0f;
+      padding: 2.5rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(196, 131, 42, 0.15);
+    }
+
+    .footer-logo {
+      height: 50px;
+      opacity: 0.6;
+      
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: rgba(212, 196, 160, 0.5);
+      text-transform: uppercase;
+    }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 26, 15, 0.96);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      color: var(--antler);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+
+    .lightbox-close:hover { color: var(--amber); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card.wide { grid-column: span 2; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero-logo { width: 220px; height: 220px; }
+      .hero-forest { height: 55%; }
+    }
+
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.wide { grid-column: span 1; }
+      .values-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-logo { width: 180px; height: 180px; }
+      .hero-forest { height: 50%; opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="logo1.png" alt="RF Carpentry">
+      <span class="nav-brand">RF Carpentry</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Misty forest background image -->
+    <img src="woods1.jpg" alt="" class="hero-forest" aria-hidden="true">
+
+    <div class="hero-content">
+      <div class="hero-logo-container">
+        <img src="logo1.png" alt="RF Carpentry Logo" class="hero-logo">
+      </div>
+      <p class="hero-eyebrow">Bespoke Joinery · Lancashire · Est. 2024</p>
+      <h1 class="hero-title">Crafted by<br><em>Hand & Heart</em></h1>
+      <p class="hero-subtitle">Bespoke joinery rooted in the character of natural wood</p>
+      <div class="hero-divider"></div>
+      <a href="#portfolio" class="hero-cta">View Our Work</a>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="section-label">About RF Carpentry</p>
+          <h2 class="section-title">Where the<br>Forest <em>Meets<br>the Workshop</em></h2>
+          <p class="about-text">
+            RF Carpentry was born from a deep respect for wood and a passion for making things that last. 
+            Based in Lancashire, every piece we craft — whether a bespoke garden gate, a handmade TV unit, 
+            or a restored iron-and-timber bench — carries the same commitment: <strong>no shortcuts, no compromise.</strong>
+          </p>
+          <p class="about-text" style="margin-top:1rem;">
+            We work closely with each customer, listening carefully before a single cut is made. 
+            The result is joinery that fits your space perfectly, reflects your taste, and stands the test of time. 
+            <strong>Quality over quantity. Craftsmanship over convenience.</strong>
+          </p>
+          <div class="about-stats">
+            <div class="stat">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Bespoke Made</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">Est.</div>
+              <div class="stat-label">2024 · Lancashire</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">Attention to Detail</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">5★</div>
+              <div class="stat-label">Customer Satisfaction</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image-wrap reveal" style="transition-delay:0.2s">
+          <img src="side-unit.jpg" alt="RF Carpentry craftsmanship">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="container">
+      <div class="values-grid">
+        <div class="value-item reveal">
+          <span class="value-icon">🌲</span>
+          <div class="value-title">Natural Materials</div>
+          <p class="value-desc">We work with sustainably sourced timber, letting the natural grain and character of real wood shine through every piece.</p>
+        </div>
+        <div class="value-item reveal" style="transition-delay:0.1s">
+          <span class="value-icon">🔨</span>
+          <div class="value-title">Hand Crafted</div>
+          <p class="value-desc">Every joint, edge and finish is the result of careful hands-on work — not a production line. Your piece is truly one of a kind.</p>
+        </div>
+        <div class="value-item reveal" style="transition-delay:0.2s">
+          <span class="value-icon">📐</span>
+          <div class="value-title">Made to Measure</div>
+          <p class="value-desc">We build to your exact specifications and space. Whether it's an awkward gap or an unusual shape, we make it work.</p>
+        </div>
+        <div class="value-item reveal" style="transition-delay:0.3s">
+          <span class="value-icon">🤝</span>
+          <div class="value-title">Personal Service</div>
+          <p class="value-desc">From the first conversation to the finished installation, you deal directly with the craftsman. No call centres, no middlemen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="portfolio-header reveal">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Recent <em>Projects</em></h2>
+        <p style="max-width:520px;margin:1rem auto 0;font-size:0.9rem;color:#666;line-height:1.8;font-weight:300;">
+          A selection of recent commissions — from outdoor structures to interior furniture, each crafted with the same uncompromising attention to quality.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Bench Restoration - wide -->
+        <div class="project-card wide reveal" onclick="openLightbox('bench-restoration2.jpg')">
+          <div class="card-image-wrap before-after">
+            <img class="before-img" src="bench-restoration.jpg" alt="Bench Before" style="height:320px;object-fit:cover;width:100%">
+            <img class="after-img" src="bench-restoration2.jpg" alt="Bench After" style="height:320px;object-fit:cover;width:100%;position:absolute;inset:0">
+            <span class="ba-label">Before — hover to reveal</span>
+            <span class="ba-label-after">After Restoration</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Cast Iron Garden Bench — Restoration</div>
+            <p class="card-desc">
+              A classic Victorian-style cast iron bench brought back to its former glory. The original iron framework — with its decorative scrollwork — was cleaned, treated and repainted. All timber slats were stripped, cut fresh and refitted, giving a piece with decades more life in it. A testament to restoring rather than replacing.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Treated Pine · Cast Iron</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Store -->
+        <div class="project-card reveal" style="transition-delay:0.1s" onclick="openLightbox('wood-shed.jpg')">
+          <div class="card-image-wrap">
+            <img src="wood-shed.jpg" alt="Log Store">
+            <span class="card-tag">Outdoor</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Double-Bay Log Store</div>
+            <p class="card-desc">
+              A sturdy dual-bay log store built from pressure-treated timber with a roofed felt-top to keep your firewood dry through even the harshest Lancashire winters. Slatted sides allow airflow for optimal seasoning, and the raised pallet-style base keeps logs off damp ground.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Pressure-Treated Timber · Felt</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rustic Table -->
+        <div class="project-card reveal" style="transition-delay:0.15s" onclick="openLightbox('rustic-table.jpg')">
+          <div class="card-image-wrap">
+            <img src="rustic-table.jpg" alt="Rustic Side Table">
+            <span class="card-tag">Interior</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Rustic Side Table with Shelves</div>
+            <p class="card-desc">
+              A compact yet chunky side table finished in a warm walnut stain. Two lower shelves make it as practical as it is handsome — perfect as a bedside table or sofa side unit. Solid construction throughout with mortise-style corner joints for long-lasting rigidity.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Solid Pine · Walnut Stain</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TV / Side Unit - wide -->
+        <div class="project-card wide reveal" style="transition-delay:0.2s" onclick="openLightbox('side-unit.jpg')">
+          <div class="card-image-wrap">
+            <img src="side-unit.jpg" alt="Barn Door TV Unit" style="height:320px;object-fit:cover;width:100%">
+            <span class="card-tag">Interior</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Barn-Door TV Media Unit</div>
+            <p class="card-desc">
+              A full-width media console inspired by the industrial farmhouse aesthetic. Built from solid pine with a deep tobacco stain, it features hand-fitted sliding barn doors on black steel hardware, open central shelving for consoles and devices, and a thick-cut worktop. Designed to be the statement piece in any living room.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Solid Pine · Steel Hardware · Tobacco Stain</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nested Tables -->
+        <div class="project-card reveal" style="transition-delay:0.1s" onclick="openLightbox('nested-tables.jpg')">
+          <div class="card-image-wrap">
+            <img src="nested-tables.jpg" alt="Nested Tables">
+            <span class="card-tag">Interior</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Nesting Side Tables</div>
+            <p class="card-desc">
+              A bespoke pair of nesting tables crafted in solid pine with a rich medium oak finish. Slim-profile frames tuck together neatly beside a sofa or chair, offering flexible surface space whenever it's needed. Clean lines with crisp mitre joints throughout.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Solid Pine · Oak Stain</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Gate -->
+        <div class="project-card reveal" style="transition-delay:0.15s" onclick="openLightbox('big-gate.jpg')">
+          <div class="card-image-wrap">
+            <img src="big-gate.jpg" alt="Double Security Gate">
+            <span class="card-tag">Outdoor</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Double-Leaf Security Gate</div>
+            <p class="card-desc">
+              A robust double-gate installation built from pressure-treated featheredge boards, complete with black ironmongery latches and a brace-framed rear structure for rigidity. Fitted flush wall-to-wall between brick returns, providing both privacy and a secure side-access barrier.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Featheredge · Pressure-Treated</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Gate -->
+        <div class="project-card reveal" onclick="openLightbox('side-gate.jpg')">
+          <div class="card-image-wrap">
+            <img src="side-gate.jpg" alt="Arched Side Gate">
+            <span class="card-tag">Outdoor</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Arched Side Garden Gate</div>
+            <p class="card-desc">
+              A beautiful arched-top garden gate crafted from pressure-treated tongue-and-groove boards with a gracefully curved top profile. Fitted with decorative black ring-pull hardware, it brings charm and character to any side passage while providing solid privacy.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Tongue & Groove · Pressure-Treated</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bird Table - wide -->
+        <div class="project-card wide reveal" style="transition-delay:0.1s" onclick="openLightbox('bird-table.jpg')">
+          <div class="card-image-wrap">
+            <img src="bird-table.jpg" alt="Bird Table Station" style="height:320px;object-fit:cover;width:100%">
+            <span class="card-tag">Garden</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Dual Bird Table Station</div>
+            <p class="card-desc">
+              A charming two-table bird feeding station on a central post, hand-built from smooth planed pine. Each table features its own pitched roof for weather protection, with additional open seed trays fitted to the post at multiple heights. A labour of love and a joy to watch from the kitchen window.
+            </p>
+            <div class="card-footer">
+              <span class="card-material">Planed Pine · Untreated Natural Finish</span>
+              <div class="card-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-label">Get in Touch</p>
+          <h2 class="section-title">Let's Create<br><em>Something</em><br>Beautiful</h2>
+          <p class="contact-intro">
+            Have a project in mind? Whether you know exactly what you want or just have a rough idea, 
+            we'd love to hear from you. Every commission starts with a conversation.
+          </p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4832a" stroke-width="1.5">
+                  <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div class="contact-info">
+                <strong>Email</strong>
+                <a href="mailto:rfcarpentry.lanc@gmail.com">rfcarpentry.lanc@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4832a" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+                </svg>
+              </div>
+              <div class="contact-info">
+                <strong>Phone / WhatsApp</strong>
+                <a href="tel:+447984520710">+44 7984 520 710</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c4832a" stroke-width="1.5">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="contact-info">
+                <strong>Location</strong>
+                <span>Lancashire, North West England</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form reveal" style="transition-delay:0.2s">
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label>Project Type</label>
+              <select>
+                <option>Garden Gate or Fencing</option>
+                <option>Log Store or Garden Structure</option>
+                <option>Interior Furniture</option>
+                <option>Restoration Work</option>
+                <option>Something Else</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tell Us About Your Project</label>
+              <textarea placeholder="Describe your idea — dimensions, materials, style preferences…"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Enquiry →</button>
+          </form>
+          <p id="form-success" style="display:none;color:var(--amber);margin-top:1rem;font-size:0.85rem;letter-spacing:0.1em;">
+            ✓ Thank you! We'll be in touch shortly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="logo1.png" alt="RF Carpentry" class="footer-logo">
+    <p class="footer-text">RF Carpentry · Lancashire · Est. 2024 · Bespoke Joinery Handcrafted with Pride</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        e.target.reset();
+        btn.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      }, 1200);
+    }
+
+    // Smooth nav background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 50
+        ? 'rgba(28, 43, 30, 0.97)'
+        : 'rgba(28, 43, 30, 0.92)';
+    });
+  </script>
+</body>
+</html>
